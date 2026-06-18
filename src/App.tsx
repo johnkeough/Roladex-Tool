@@ -2,7 +2,6 @@ import { useMemo, useRef, useState, useCallback, useEffect } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { useControls, button, folder } from "leva";
-import * as THREE from "three";
 import { Card } from "./Card";
 import { buildSVG, downloadSVG, type CardSpec } from "./svgExport";
 import { layoutCards } from "./layout";
@@ -80,7 +79,7 @@ export default function App() {
           const n = { ...prev }; delete n[idx]; return n;
         });
       }),
-      "clear all": button(() => setColorsExternal({})),
+      "clear all": button(() => setColorsExternal(() => ({}))),
     }),
     "Pull-Out Card": folder({
       pullEnabled: { value: false, label: "enable pull" },
